@@ -1,5 +1,7 @@
 # Connected Proportional Cake Cutting with RAT-Degree at Least Two
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25707165)
+
 **Independent AI-assisted preprint · 2026-12-28** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 For every n at least three, a deterministic rule partitions the cake into proportional intervals with RAT-degree at least two. Its degree is exactly two for three agents. The construction allows arbitrarily many finite density pieces and does not determine the exact degree for larger groups.
