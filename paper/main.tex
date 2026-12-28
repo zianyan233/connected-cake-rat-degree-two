@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wrap}{\mathrel{\triangleright}}
+\newcommand{\cake}{[0,1]}
+\title{Connected Proportional Cake Cutting\\with RAT-Degree at Least Two}
+\author{Yuanhongde Wang}
+\date{Independent preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge3$ we construct a deterministic rule that partitions a cake
+into proportional intervals and admits no safe, profitable deviation given
+one other report. This answers Open Question 6.1 of Hartman, Segal-Halevi
+and Tao on the piecewise-constant domain. We use a single completion of
+the unknown reports to implement two different partitions, one at truth and
+one at a proposed lie. For three agents, a known report can cap the true
+value of every possible interval at one half. We identify this obstruction
+by a pair of quantiles and show how to attain the cap simultaneously for
+all agents subject to it. The rule uses unbounded finite report complexity,
+but does not depend on scaling or redundant breakpoints.
+\end{abstract}
+
+\section{Question and result}
+
+An agent who knows only one other report may be able to benefit from a
+lie at some completions of the profile. Must she risk a loss at another?
+Hartman, Segal-Halevi and Tao \cite[Sec.~6, p.~17]{hst} ask whether this
+can be guaranteed while assigning each agent a single proportional
+interval. They report degree one for several moving-knife rules. Their
+volatile priority construction \cite[Sec.~6.4 and App.~F.3]{hst} achieves
+degree $n-1$ without the interval constraint. We borrow the idea that an
+unknown report can select different outcomes depending on a test of
+another report. Here the outcomes are proposed partitions, and the main
+issue is making both feasible under the same unknown reports.
+
+\paragraph{Model.}
+There are $n$ labelled agents. A report is a nonnegative piecewise-constant
+density on $\cake$ with finitely many pieces. The value of an interval is
+the integral of the density over it. We use its normalized probability
+measure, replacing a zero-total report by the uniform probability measure
+for all purposes of the rule. This convention satisfies the original
+proportionality constraint even for zero reports. An agent with zero true
+total cannot profit. Write $P(x)=P([0,x])$ for the continuous cumulative
+function of a normalized report $P$, and $P(I)$ for interval mass.
+All partitions cover the cake by closed intervals with disjoint interiors,
+one per agent. Proportionality requires own mass at least $1/n$.
+
+Fix a true type, a deviation, and the reports of a subset of opponents.
+The deviation is \emph{safe} if its true payoff is at least the truthful
+payoff for every completion by the remaining opponents, and
+\emph{profitable} if the inequality is strict for some completion.
+The RAT-degree is the smallest size of such a subset allowing a safe and
+profitable deviation, or $n$ if none exists
+\cite[Defs.~3.1, 3.2 and 3.4]{hst}. It suffices to rule out knowledge of
+exactly one opponent: with no knowledge one could fix any one opponent's
+report from a profitable completion and retain both properties.
+
+\begin{theorem}\label{main}
+For every $n\ge3$ there is a deterministic, proportional, connected
+cake-cutting rule of RAT-degree at least two. It depends only on the
+normalized measures just described.
+\end{theorem}
+
+For two agents the threshold would require truthfulness, impossible even
+without connectedness \cite{bst}. Here is a short argument for our setting.
+Use strictly positive step densities with arbitrary prescribed median
+$m\in(0,1)$, uniform on each side with half the mass on each.
+For medians $a<b$, proportionality forces the lower median to get the
+left interval and the cut $c$ to lie in $[a,b]$. If $c<b$, the left
+agent can report a median in $(c,b)$ and get more. If $c>a$, the right
+agent can report a median in $(a,c)$ and get more. At least one applies.
+For one agent the degree is at most one by definition.
+
+\section{A half-value constraint for three agents}
+
+For a report $K$ define
+\[
+ a_K=\min\{x:K(x)=1/3\},\qquad b_K=\max\{x:K(x)=2/3\}.
+\]
+These extrema exist and $a_K<b_K$ by continuity. Say $T$ \emph{surrounds}
+$K$, written $T\wrap K$, if
+\[
+                 T(a_K)=T(b_K)=1/2 .
+\]
+In particular the entire interval $[a_K,b_K]$ is a median plateau of $T$.
+Then $a_T<a_K<b_K<b_T$. The relation is irreflexive and transitive:
+if also $K\wrap L$, the interval $[a_L,b_L]$ lies in $[a_K,b_K]$.
+
+For $n=3$ call an agent \emph{protected} if her report surrounds some
+other report. An \emph{admissible} partition is proportional and gives
+every protected agent at least half by her report. For $n\ge4$ admissible
+just means proportional.
+
+\begin{lemma}\label{cap}
+If $n=3$ and $T\wrap K$, any interval disjoint in its interior from a
+$K$-interval of $K$-mass at least $1/3$ has $T$-mass at most $1/2$.
+\end{lemma}
+\begin{proof}
+If the $K$-interval is on the left, the other interval starts at or
+after $a_K$. If it is on the right, the other interval ends at or before
+$b_K$. Both bounds give the claim. A degenerate interval has mass zero.
+\end{proof}
+
+\paragraph{Why enforce the cap?}
+Let $K$ be uniform on the middle third, $F$ uniform on the union of the
+two outer thirds, and $T$ uniform on the union of the central ninth of
+the cake within each outer third, namely $[1/9,2/9]$ and $[7/9,8/9]$.
+An interval compatible with a proportional $K$-interval cannot take
+positive length from both outer thirds. To be proportional under $F$ it
+must cover at least $2/9$ of one outer third, hence all of its central
+ninth. Thus reporting $F$ guarantees true value $1/2$, whereas truth
+cannot exceed $1/2$. Any completion giving strictly less at truth would
+make the lie safe and profitable given $K$.
+
+\begin{lemma}\label{fallback}
+Every profile admits an admissible partition, selectable deterministically.
+\end{lemma}
+\begin{proof}
+Break choices by label. With no protection, proceed from left to right,
+assigning the shortest prefix of the remaining cake worth $1/n$ to some
+remaining agent, to the first agent to reach this mark. Each other agent
+loses at most $1/n$ at this step. Inductively with $r$ agents left each
+values the remainder at least $r/n$. Give the last agent the remainder.
+
+For three agents, at most two are protected by strict nesting. If two
+are protected, both surround the third report $K$: any chain through
+the other protected agent ends at the third and the relation is transitive.
+Use cuts $a_K,b_K$, putting $K$ in the middle and the two protected
+agents at the ends. Their masses are both $1/2$.
+
+If only $T$ is protected, choose $K$ with $T\wrap K$ and write $U$ for
+the third report. If $U(a_K)\ge1/3$, use the same cuts in order $U,K,T$.
+Otherwise give $[0,a_K]$ to $T$. On the remainder both $K$ and $U$ have
+at least $2/3$, so the prefix procedure with target $1/3$ suffices.
+\end{proof}
+
+\section{Two plans against a fixed opponent}
+
+Fix the focal agent $i$, a known opponent $k$ reporting $K$, and
+distinct normalized reports $T,F$ for $i$ (truth and lie). Write $J$
+for the $n-2$ unknown agents. A \emph{plan} is a partition with labels.
+For now require proportionality only for $i,k$ and, when $n=3$, the
+half-value constraint between these two agents in either direction.
+The unknown agents must each get positive length. We use only rational
+cuts and first or last points at levels $r/n$, $1\le r<n$, of the two
+reports in the plan. Whenever a nonempty interval is reserved for $J$,
+subdivide it in label order using rational interior cuts; no such cut is
+needed when $|J|=1$.
+
+\begin{lemma}\label{plans}
+Except when $n=3$ and $T\wrap K$, there are plans $A$ at $(T,K)$ and
+$B$ at $(F,K)$ satisfying the preceding requirements with
+\[
+ \begin{array}{ll}
+ T(A_i)>1/2\ge T(B_i), & n=3,\\
+ T(A_i)>1/3\ge T(B_i), & n\ge4 .
+ \end{array}
+\]
+In $A$, the agents of $J$ together occupy an arbitrarily short interval
+at one end of the cake.
+\end{lemma}
+
+\begin{proof}
+\emph{Truth.} Let $a$ be the first $1/n$ point of $K$ and $b$ its last
+$(n-1)/n$ point. Giving $i$ either $[0,b]$ or $[a,1]$ leaves $k$ a
+proportional complement. The larger of $T(b)$ and $1-T(a)$ is at least
+$1/2$, since $a<b$. Equality forces $T(a)=T(b)=1/2$, excluded for
+$n=3$. There is one adjustment: when $n=3$ and $K\wrap T$, give $k$
+the prefix through $a_T$ and $i$ the suffix instead. This gives $k$
+half and $i$ two thirds. In all cases trim a sufficiently short interval
+of positive rational length off the \emph{outer} end of $i$'s piece for
+$J$. Continuity preserves the stated strict bound.
+
+\emph{Lie, with no half-value requirement between the two agents.}
+Cut $F$ into $n$ consecutive blocks of equal mass at its first $r/n$
+points, using $0$ and $1$ as endpoints. Call a block usable if one side
+outside it has $K$-mass strictly greater than $1/n$. At most one block
+is unusable. Indeed, for two ordered blocks the part to the right of the
+first and the part to the left of the second cover the cake up to
+endpoints. Their masses sum to at least one, whereas $2/n<1$.
+
+For a usable block give it to $i$ and give $k$ the indicated side. If
+the other side has positive length it goes to $J$. Otherwise trim a
+short rational length from the outer end of $k$'s side for $J$, possible
+by the strict inequality. These choices offer at least $n-1$ pairwise
+interior-disjoint intervals for $i$. Some choice therefore has true mass
+at most $1/(n-1)$.
+
+\emph{Lie, with a half-value requirement.} Here $n=3$, and $j$ denotes
+the sole unknown agent. In the following table either order with the
+indicated cuts works:
+\[
+\begin{array}{c|c|c|c}
+ \text{condition}&\text{cuts}&\text{orders from left to right}
+       &\text{masses for }(i,k)\text{ under }(F,K)\\ \hline
+ F\wrap K & a_K,b_K & (i,k,j),\ (j,k,i)&(1/2,1/3)\\
+ K\wrap F & a_F,b_F & (i,j,k),\ (k,j,i)&(1/3,1/2)
+\end{array}
+\]
+In the second row $k$ must be at an end, not in the middle where $K$
+has zero mass. In each row the two options for $i$ are disjoint up to
+endpoints, so one has $T$-mass at most $1/2$.
+\end{proof}
+
+\section{A single deterministic rule}
+
+We specify the selection mechanism before choosing any witness reports.
+Every normalized step density is taken up to equality almost everywhere:
+ignore isolated values and merge adjacent equal heights. A genuine jump
+is a change between consecutive heights of this representation. Read its
+direction as a bit, one for up and zero for down.
+
+\paragraph{Instructions.}
+Choose the report with the most genuine jumps, breaking ties by smallest
+label. Read the initial jump directions as a list of nonnegative integers,
+each $d$ represented by $d$ ones followed by a zero. Use labels $0$ through
+$n-1$. An instruction consists of:
+\begin{enumerate}
+\item a label $i$ and two rationals $x,h\in(0,1)$, each a numerator
+followed by a positive denominator;
+\item two partition descriptions. Each lists a permutation of the labels
+in order, then $n-1$ cut triples. A triple $(0,p,d)$ denotes the rational
+$p/d$ with $d>0$. A triple $(s,\ell,r)$ for $s=1,2$ denotes respectively
+the first or last point where report $\ell$ has cumulative value $r/n$,
+with $1\le r<n$.
+\end{enumerate}
+Ignore trailing bits. Reject incomplete or syntactically invalid
+instructions. For a valid instruction evaluate the first description if
+the current report of $i$ has cumulative value at $x$ strictly above $h$,
+and the second otherwise. Only the selected description is tested for
+strictly increasing cuts inside $(0,1)$ and admissibility. If it passes,
+use it. On any failure use Lemma~\ref{fallback}. This defines a total
+rule, with no auxiliary messages, numerical tolerance or randomization.
+
+\begin{lemma}\label{coding}
+For any two positive-length intervals $I,I'$ and any finite bit string,
+there is a strictly positive normalized step density assigning more than
+$1/3$ to each interval, with the given prefix of jump directions and more
+jumps than any prescribed finite number.
+\end{lemma}
+\begin{proof}
+Start with weight $1/5$ on the uniform law of the cake and $2/5$ on a
+uniform law on a closed subinterval strictly inside each of $I,I'$.
+The subintervals may overlap. Extend the string arbitrarily to length $m$
+greater than the prescribed bound. Divide the first constant cell into
+$m+1$ equal parts. Starting at its original height, step up or down by
+$1/(100(m+1))$ at each of the $m$ internal boundaries according to the
+string. All heights change by less than $1/100$, so positivity persists.
+Normalize. Each desired mass is at least
+$(2/5-1/100)/(1+1/100)>1/3$. The internal jumps survive normalization
+and precede any later jumps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Admissibility holds by construction. Fix one opponent's report $K$ as
+above. Equal normalized reports cannot change the output, and a zero
+true type cannot profit. If $n=3$ and $T\wrap K$, truth gets at least
+half by admissibility, while even after a lie $k$ must get a proportional
+interval. Lemma~\ref{cap} rules out a strict gain for every completion.
+
+In all other cases take the two plans of Lemma~\ref{plans}. When $n=3$,
+choose the trimmed end interval in $A$ so short that each of $T,F,K$
+values it strictly below half. The two distinct continuous cumulative
+functions of $T,F$ differ at some rational $x\in(0,1)$; choose a rational
+$h$ strictly between the readings. Write an instruction testing $i$ there,
+ordering the descriptions so that truth selects $A$ and the lie selects
+$B$. A cut depending on the focal report uses its label in the respective
+description. Only the branch intended for that report needs to work.
+
+For every $j\in J$, choose a strictly positive report valuing both $A_j$
+and $B_j$ above one third, for example the unperturbed mixture in
+Lemma~\ref{coding}. Replace one such report by the lemma's coded version,
+with the instruction as prefix and more jumps than \emph{all} the other
+reports, counting both $T$ and $F$. Thus the same report supplies the
+same instruction in both profiles, and the unknown agents are proportional
+in both plans.
+
+It remains to check that protection does not cause a rejection. For
+$n=3$ the unknown report $U$ is strictly positive, so it surrounds
+nobody. If its trimmed interval in $A$ is on the left, $a_U$ lies inside
+that interval because its $U$-mass exceeds one third. Each of $T,F,K$
+has cumulative value strictly below half at $a_U$. If on the right,
+$b_U$ is inside and all three readings there are strictly above half.
+Hence none surrounds $U$, in \emph{either} profile. All other protection
+requirements were checked in the plans.
+
+Both selected partitions therefore pass. The same completion gives a
+strict loss from the lie by Lemma~\ref{plans}. This refutes safety
+whenever profitability has not already been ruled out, proving the claim.
+\end{proof}
+
+\section{Scope and checks}
+
+\paragraph{Sharpness for this rule at three agents.}
+Take $i,k$ uniform. In order $i,k,j$, prescribe cuts $(1/2,5/6)$ if
+$i$ reports cumulative value above $1/2$ at $1/2$, and $(1/3,2/3)$
+otherwise. Use Lemma~\ref{coding} to have $j$ encode this instruction,
+with more than one jump and more than a third of her mass in $[5/6,1]$.
+At truth the second plan passes. If $i$ reports densities $1+\epsilon$
+and $1-\epsilon$ on the left and right halves, $0<\epsilon<1$, the
+first passes: $k$ gets one third and $i$ reports more than half on her
+piece. All densities are positive so there is no protection. With both
+opponents known this raises true payoff from $1/3$ to $1/2$ with no
+uncertainty. Thus the degree is exactly two for $n=3$, and the rule is
+discontinuous even under uniform convergence of densities.
+
+This is an existence result for direct reports with arbitrarily many
+finite pieces. A bound on the number of jumps could prevent the common
+completion. We do not claim efficiency, envy-freeness, an exact degree for
+$n>3$, or a result about Even--Paz.
+
+\paragraph{Verification.}
+The accompanying Lean file uses Lean 4.37.0 and Std. It checks the
+three-label common-target implication, integer-unit versions of the cap,
+split, residual race, block and averaging inequalities, and the logical
+last step. The Python script uses exact fractions for finite grids of
+fallback and plan tests and six common completions with actual jump
+directions, plus the full-information example. These checks do not formalize the continuum argument.
+Quantile geometry, the existence and implementation of the shared
+completion, and the full theorem rely on the proof above.
+
+\paragraph{Disclosure.}
+This independent preprint was prepared with AI assistance in mathematical
+reasoning, drafting and verification. No priority or peer-review claim is
+made.
+
+\begin{thebibliography}{9}
+\bibitem{bst}
+Xiaolin Bu, Jiaxin Song and Biaoshuai Tao.
+On existence of truthful fair cake cutting mechanisms.
+\emph{Artificial Intelligence} 319 (2023), 103904.
+\url{https://arxiv.org/abs/2104.07387}.
+
+\bibitem{hst}
+Eden Hartman, Erel Segal-Halevi and Biaoshuai Tao.
+It's not all black and white: Degree of truthfulness for risk-avoiding agents.
+ACM Conference on Economics and Computation (EC), 2025.
+Extended version, Open Question 6.1, p.~17.
+\url{https://arxiv.org/pdf/2502.18805v3}.
+\end{thebibliography}
+\end{document}

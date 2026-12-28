@@ -1,0 +1,9 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'Cake.commonSink' does not depend on any axioms
+'Cake.protectedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cake.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cake.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cake.atMostOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cake.twoChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cake.threeChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cake.noSafeProfit' does not depend on any axioms

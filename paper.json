@@ -1,0 +1,19 @@
+{
+  "title": "Connected Proportional Cake Cutting with RAT-Degree at Least Two",
+  "status": "preprint",
+  "date": "2026-12-28",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean checks eight key lemmas on the common target, half-value bound, split, residual race, block coverage, averaging and safety logic, with arithmetic in integer units. Python checks rational fallback profiles, paired plans for three to six agents, six shared completions and a full-information gain. Quantile geometry, the existence of the shared completion, and the general theorem rely on the written proof, not a full Lean formalization.",
+  "problemSources": [
+    {
+      "label": "Eden Hartman, Erel Segal-Halevi and Biaoshuai Tao, EC 2025, extended version v3, Open Question 6.1, page 17",
+      "url": "https://arxiv.org/pdf/2502.18805v3"
+    }
+  ]
+}
